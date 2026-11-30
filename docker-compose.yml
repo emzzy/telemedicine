@@ -61,8 +61,8 @@ services:
 
   django-migration:
     build:
-      context: ./backend/src
-      dockerfile: Dockerfile
+      context: ./backend
+      dockerfile: src/Dockerfile
     command: >
       sh -c 'python manage.py makemigrations &&
               python manage.py migrate'

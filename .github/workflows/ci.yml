@@ -19,7 +19,7 @@ env:
   DATABASE_ENGINE: ${{ secrets.DATABASE_ENGINE }}
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
   ECR_REPOSITORY: ${{ secrets.ECR_REPOSITORY }}
-  
+  AWS_STORAGE_BUCKET_NAME: ${{ AWS_STORAGE_BUCKET_NAME }}  
 
 jobs:
   health-check-job:
