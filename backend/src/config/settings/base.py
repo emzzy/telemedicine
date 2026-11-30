@@ -30,7 +30,6 @@ ADMIN_USER_PASSWORD = os.getenv("ADMIN_USER_PASSWORD")
 ADMIN_USER_FIRSTNAME = os.getenv("ADMIN_USER_FIRSTNAME")
 ADMIN_USER_LASTNAME = os.getenv("ADMIN_USER_LASTNAME")
 
-
 #Stripe
 STRIPE_PUBLISHABLE_KEY = os.getenv("STRIPE_PUBLISHABLE_KEY")
 STRIPE_SECRET_KEY = os.getenv("STRIPE_SECRET_KEY")
@@ -211,6 +210,7 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/5.0/howto/static-files/
 STATIC_URL = 'static/'
 STATIC_ROOT = BASE_DIR / 'static'
+STATICFILES_DIRS = (os.path.join(BASE_DIR, 'static'),)
 
 # Admin styling adjustment
 ADMIN_MEDIA_PREFIX = STATIC_URL + 'admin/'

@@ -1,6 +1,8 @@
 from .base import *
+from storages.backends.s3boto3 import S3Boto3Storage
 
 DEBUG = os.getenv("DEBUG")
+USE_S3 = os.getenv("USE_S3")
 
 SECRET_KEY = os.getenv('SECRET_KEY')
 
@@ -17,29 +19,32 @@ DATABASES = {
     }
 }
 
-STATIC_ROOT = BASE_DIR / 'staticfiles'
-# STATICFILES_STORAGE = 
+# STATIC_ROOT = BASE_DIR / 'staticfiles' # for prod
 
-AWS_ACCESS_KEY_ID = os.getenv('AWS_ACCESS_KEY_ID')
-AWS_SECRET_ACCESS_KEY = os.getenv('AWS_SECRET_ACCESS_KEY')
-AWS_STORAGE_BUCKET_NAME = os.getenv('AWS_STORAGE_BUCKET_NAME')
-AWS_S3_REGION_NAME = os.getenv('AWS_S3_REGION_NAME')
-AWS_S3_CUSTOM_DOMAIN = os.getenv('AWS_S3_CUSTOM_DOMAIN')
-STATIC_URL = f"https://{AWS_S3_CUSTOM_DOMAIN}/static/"
+if USE_S3:
+    AWS_ACCESS_KEY_ID = os.getenv('AWS_ACCESS_KEY_ID')
+    AWS_SECRET_ACCESS_KEY = os.getenv('AWS_SECRET_ACCESS_KEY')
+    AWS_STORAGE_BUCKET_NAME = os.getenv('AWS_STORAGE_BUCKET_NAME')
+    AWS_S3_REGION_NAME = os.getenv('AWS_S3_REGION_NAME')
+    AWS_S3_CUSTOM_DOMAIN = os.getenv('AWS_S3_CUSTOM_DOMAIN')
+    AWS_S3_OBJECT_PARAMETERS = {'CacheControl': 'max-age=86400'}
+    
+    # s3 static settings
+    AWS_LOCATION = 'static'
+    STATIC_URL = f'https://{AWS_S3_CUSTOM_DOMAIN}/{AWS_LOCATION}/'
+    STATICFILES_STORAGE = 'storages.backends.s3boto3.S3Boto3Storage'
 
 # Admin styling adjustment
 ADMIN_MEDIA_PREFIX = STATIC_URL + 'admin/'
 
-MEDIA_URL = f'https://{AWS_S3_CUSTOM_DOMAIN}/media/'
-
 # compression and caching support for Whitenoise
 STORAGES = {
-    'default': {
+    "default": {
         "BACKEND": "storages.backends.s3.S3Storage"
     },
 
     "staticfiles": {
-        'BACKEND': 'storages.backends.s3boto3.S3StaticStorage'
+        "BACKEND": "storages.backends.s3boto3.S3StaticStorage"
     }
 }
 
