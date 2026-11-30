@@ -29,15 +29,17 @@ services:
 
   django-web:
     build:
-      context: ./backend/src
-      dockerfile: Dockerfile
+      context: ./backend
+      dockerfile: src/Dockerfile
     image: ${ECR_REGISTRY}/${ECR_REPOSITORY}:${IMAGE_TAG}
     container_name: telemed-container
     ports:
       - '81:8000'
     command: daphne -b 0.0.0.0 -p 8000 config.asgi:application --timeout=5 --threads=10
     volumes:
-      - ./backend/src:/app/
+      - ./backend:/usr/src/app/
+      - static_volume:/usr/src/app/staticfiles
+      - media_volume:/usr/src/app/media
     depends_on:
       - db
       - django-migration
@@ -53,6 +55,9 @@ services:
       REDIS_URL: ${REDIS_URL}
       REDIS_HOST: ${REDIS_HOST}
       REDIS_PORT: ${REDIS_PORT}
+      AWS_ACCESS_KEY_ID: ${AWS_ACCESS_KEY_ID}
+      AWS_SECRET_ACCESS_KEY: ${AWS_SECRET_ACCESS_KEY}
+      AWS_STORAGE_BUCKET_NAME: ${AWS_STORAGE_BUCKET_NAME}
 
   django-migration:
     build:
@@ -61,16 +66,6 @@ services:
     command: >
       sh -c 'python manage.py makemigrations &&
               python manage.py migrate'
-
-  nginx:
-    build: 
-      context: ./backend/src/nginx
-      dockerfile: Dockerfile
-    image: ${ECR_REGISTRY}/${ECR_REPOSITORY}:nginx
-    ports:
-      - 80:80
-    links:
-      - django-web
 
 volumes:
   postgres_data:
