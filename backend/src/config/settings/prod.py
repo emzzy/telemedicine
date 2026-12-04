@@ -40,11 +40,19 @@ ADMIN_MEDIA_PREFIX = STATIC_URL + 'admin/'
 # compression and caching support for Whitenoise
 STORAGES = {
     "default": {
-        "BACKEND": "storages.backends.s3.S3Storage"
+        "BACKEND": "storages.backends.s3.S3Storage",
+        "OPTIONS": {
+            "bucket_name": os.getenv('AWS_STORAGE_BUCKET_NAME'),
+            "location": 'media'
+        }
     },
 
     "staticfiles": {
-        "BACKEND": "storages.backends.s3boto3.S3StaticStorage"
+        "BACKEND": "storages.backends.s3boto3.S3StaticStorage",
+        "OPTIONS": {
+            "bucket_name": os.getenv("AWS_STORAGE_BUCKET_NAME"),
+            "location": 'static'
+        }
     }
 }
 
