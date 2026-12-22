@@ -38,7 +38,8 @@ services:
       - '81:8000'
     command: daphne -b 0.0.0.0 -p 8000 config.asgi:application --timeout=5 --threads=10
     volumes:
-      - ./backend:/app
+      - ./backend/src:/app
+      - ./backend/staticfiles:/app/staticfiles
     depends_on:
       - db
       - django-migration
