@@ -48,7 +48,7 @@ STORAGES = {
     },
 
     "staticfiles": {
-        "BACKEND": "storages.backends.s3boto3.S3StaticStorage",
+        "BACKEND": "storages.backends.s3.S3Storage",
         "OPTIONS": {
             "bucket_name": os.getenv("AWS_STORAGE_BUCKET_NAME"),
             "location": 'static'
