@@ -33,14 +33,12 @@ services:
       dockerfile: src/Dockerfile
     image: ${ECR_REGISTRY}/${ECR_REPOSITORY}:${IMAGE_TAG}
     container_name: telemed-container
-    working_dir: /backend/src
+    working_dir: /app
     ports:
       - '81:8000'
     command: daphne -b 0.0.0.0 -p 8000 config.asgi:application --timeout=5 --threads=10
     volumes:
-      - ./backend:/app/
-      - static_volume:/app/staticfiles
-      - media_volume:/app/media
+      - ./backend:/usr/src/app/
     depends_on:
       - db
       - django-migration
@@ -70,5 +68,3 @@ services:
 
 volumes:
   postgres_data:
-  static_volume:
-  media_volume:
