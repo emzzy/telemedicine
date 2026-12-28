@@ -34,8 +34,8 @@ services:
     image: ${ECR_REGISTRY}/${ECR_REPOSITORY}:${IMAGE_TAG}
     container_name: telemed-container
     # working_dir: /app/src/
-    ports:
-      - '81:8000'
+    expose:
+      - 8000
     command: daphne -b 0.0.0.0 -p 8000 config.asgi:application
     volumes:
       - ./backend/src:/app/
