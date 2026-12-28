@@ -74,7 +74,7 @@ services:
     image: ${ECR_REGISTRY}/${ECR_REPOSITORY}:nginx
     ports:
       - 80:80
-    depends-on:
+    depends_on:
       - django-web
 
 volumes:
