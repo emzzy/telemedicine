@@ -35,7 +35,7 @@ services:
     container_name: telemed-container
     # working_dir: /app/src/
     expose:
-      - 8000
+      - '8000'
     command: daphne -b 0.0.0.0 -p 8000 config.asgi:application
     volumes:
       - ./backend/src:/app/
@@ -67,15 +67,15 @@ services:
       sh -c 'python manage.py makemigrations &&
               python manage.py migrate'
 
-  # nginx:
-  #   build: 
-  #     context: ./backend/src/nginx
-  #     dockerfile: Dockerfile
-  #   image: ${ECR_REGISTRY}/${ECR_REPOSITORY}:nginx
-  #   ports:
-  #     - 80:80
-  #   links:
-  #     - django-web
+  nginx:
+    build: 
+      context: ./backend/src/nginx
+      dockerfile: Dockerfile
+    image: ${ECR_REGISTRY}/${ECR_REPOSITORY}:nginx
+    ports:
+      - 80:80
+    depends-on:
+      - django-web
 
 volumes:
   postgres_data:
