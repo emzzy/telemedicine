@@ -1,3 +1,4 @@
-FROM nginx:1.29.3
+FROM nginx:1.30.9
 
+RUN rm /etc/nginx/conf.d/default.conf
 COPY nginx.conf /etc/nginx/nginx.conf
